@@ -3,67 +3,187 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Evento Gatronômico</title>
-    <link rel="stylesheet" href="style.css">
+    <title>1o Festival Sabores do Piauí | Culinária &amp; Cultura</title>
+    <!-- Importação da fonte Poppins via Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&amp;display=swap" rel="stylesheet">
+    <!-- Link para a folha de estilos externa -->
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <header>
-        <h1>Evento Gastronômico</h1>
+<!-- CABEÇALHO E NAVEGAÇÃO PRINCIPAL -->
+    <header class="cabecalho">
+        <div class="container cabecalho-conteudo">
+            <a href="#" class="logo">Sabores do <span>Piauí</span></a>
+            <nav aria-label="Menu Principal">
+                <ul class="menu-lista">
+                    <li><a href="#sobre">O Evento</a></li>
+                    <li><a href="#cardapio">Pratos Típicos</a></li>
+                    <li><a href="#programacao">Programação</a></li>
+                    <li><a href="#inscricao" class="btn-menu">Garantir Entrada</a></li>
+                </ul>
+            </nav>
+        </div>
     </header>
-    <nav>
-        <ul>
-            <div class="nav-bar">
-                <li><a href="">Outra página</a></li>
-                <li><a href="">Outra página outra</a></li>
-            </div>
-        </ul>
-    </nav>
+<!-- CONTEÚDO PRINCIPAL DO HOTSITE -->
     <main>
-        <section id="descricao-evento">
-            <h2>Descrição</h2>
-            <p>Um evento muito legal</p>
+    <!-- SEÇÃO HERO (DESTAQUE INICIAL) -->
+        <section class="hero">
+            <div class="container hero-conteudo">
+                <span class="tag-evento">20 a 22 de Novembro • Teresina - PI</span>
+                <h1>A essência da gastronomia piauiense em um só lugar</h1>
+                <p>Venha degustar os sabores autênticos da nossa terra: da autêntica Maria Isabel ao frescor da Cajuína artesanal, com música regional e oficinas ao vivo.</p>
+                <div class="hero-botoes">
+                    <a href="#inscricao" class="btn-primario">Quero Participar</a>
+                    <a href="#cardapio" class="btn-secundario">Conhecer o Cardápio</a>
+                </div>
+            </div>
         </section>
-        <section id="imagens">
-            <img src="sonic-gravido.webp" alt="Shrek grávido">
+<!-- SEÇÃO SOBRE O EVENTO (FLEXBOX EM DUAS COLUNAS) -->
+        <section id="sobre" class="secao">
+            <div class="container sobre-flex">
+                <div class="sobre-texto">
+                    <h2>Tradição, Afeto e Identidade</h2>
+                    <p>O <strong>Festival Sabores do Piauí</strong> nasce para valorizar os produtores locais, as cozinheiras tradicionais e os chefs que reinventam ingredientes típicos como o buriti, o caju, a carne de sol e o feijão-verde.</p>
+                    <p>Durante três dias, o Complexo Turístico Ponte Estaiada se transforma em uma grande praça gastronômica a céu aberto, com entrada gratuita mediante cadastro prévio.</p>
+                </div>
+                <div class="sobre-destaques">
+                    <div class="destaque-box">
+                        <strong>+25</strong>
+                        <span>Barracas Típicas</span>
+                    </div>
+                    <div class="destaque-box">
+                        <strong>12</strong>
+                        <span>Oficinas Culinárias</span>
+                    </div>
+                    <div class="destaque-box">
+                        <strong>100%</strong>
+                        <span>Cultura Regional</span>
+                    </div>
+                </div>
+            </div>
         </section>
-        <section id="inscricao">
-            <h2>Inscrição</h2>
-            <p>Preencha as informações abaixo para realizar sua inscrição. Os campos com * são obrigatórios.</p>
-            
-            <form id="formulario">
-                <label for="campo-nome">Nome:*</label>
-                <input type="text" id="campo-nome" name="nome" required>
-            
-                <label for="campo-email">Email:*</label>
-                <input type="email" id="campo-email" name="email" required>
-            
-                <label for="campo-tel">Telefone:*</label>
-                <input type="tel" id="campo-tel" name="telefone" required>
-
-                <label for="campo-data">Data de nascimento:</label>
-                <input type="date" id="campo-data" name="nascimento">
-
-                <label for="campo-satisfacao">Você recomendaria o evento para amigos/familiares?</label>
-                <select name="satisfacao" id="campo-satisfacao">
-                    <option value="">-------------</option>
-                    <option value="sim">Com certeza</option>
-                    <option value="provavelmente-sim">Provavelmente sim</option>
-                    <option value="indeciso">Não sei</option>
-                    <option value="provavelmente-nao">Provavelmente não</option>
-                    <option value="nunca">Nunca</option>
-                </select>
-
-                <button type="submit" id="submit">Inscrever-se</button>
-            </form>
+<!-- SEÇÃO CARDÁPIO / VITRINE DE PRATOS (FLEXBOX WRAP + CARDS) -->
+        <section id="cardapio" class="secao fundo-alternativo">
+            <div class="container">
+                <div class="cabecalho-secao">
+                    <h2>Clássicos Confirmados</h2>
+                    <p>Confira as iguarias preparadas especialmente para o festival</p>
+                </div>
+<!-- Container Flexbox que agrupa os cards -->
+                <div class="cards-container">
+<!-- Card 1 -->
+                    <article class="card-prato">
+                        <span class="badge-destaque">Mais Pedido</span>
+                        <div class="card-imagem img-maria-isabel" role="img" aria-label="Prato de Maria Isabel com Paçoca"></div>
+                            <div class="card-corpo">
+                                <h3>Maria Isabel com Paçoca</h3>
+                                <p>Arroz cozido lentamente com carne de sol em cubos, cheiro-verde e pimenta-de-cheiro, acompanhado de paçoca pilada na hora.</p>
+                                <span class="preco">Porção Degustação: R$ 22,00</span>
+                            </div>
+                    </article>
+<!-- Card 2 -->
+                    <article class="card-prato">
+                        <div class="card-imagem img-capote" role="img" aria-label="Capote ao molho pardo"></div>
+                            <div class="card-corpo">
+                                <h3>Capote ao Molho Pardo</h3>
+                                <p>Receita tradicional piauiense preparada com temperos dahorta, acompanhada de pirão escaldado e arroz branco soltinho.</p>
+                                <span class="preco">Porção Degustação: R$ 28,00</span>
+                            </div>
+                    </article>
+<!-- Card 3 -->
+                    <article class="card-prato">
+                        <div class="card-imagem img-panelada" role="img" aria-label="Panelada tradicional"></div>
+                            <div class="card-corpo">
+                                <h3>Panelada Teresinense</h3>
+                                <p>Cozido encorpado e bem temperado, servido bem quente com farinha d'água crocante e molho de pimenta malagueta da casa.</p>
+                                <span class="preco">Porção Degustação: R$ 25,00</span>
+                            </div>
+                    </article>
+<!-- Card 4 -->
+                    <article class="card-prato">
+                        <span class="badge-destaque verde">Patrimônio Cultural</span>
+                        <div class="card-imagem img-cajuina" role="img" aria-label="Cajuína gelada e doce de buriti"></div>
+                            <div class="card-corpo">
+                                <h3>Cajuína &amp; Doce de Buriti</h3>
+                                <p>Combo regional perfeito para encerrar a refeição: cajuína cristalina artesanal bem gelada com doce cremoso de buriti.</p>
+                                <span class="preco">Combo Sobremesa: R$ 15,00</span>
+                            </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+<!-- SEÇÃO PROGRAMAÇÃO (DESAFIO EXTRA COM CSS GRID) -->
+        <section id="programacao" class="secao">
+            <div class="container">
+                <div class="cabecalho-secao">
+                    <h2>Programação Cultural</h2>
+                    <p>Gastronomia, música e aprendizado durante todo o fim de semana</p>
+                </div>
+                <div class="grid-programacao">
+                    <div class="item-agenda">
+                        <span class="horario">Sexta • 19h00</span>
+                        <h3>Abertura &amp; Cozinha Show</h3>
+                        <p>Preparo ao vivo da maior panela de Maria Isabel do Piauí com chefs convidados.</p>
+                    </div>
+                    <div class="item-agenda">
+                        <span class="horario">Sábado • 17h30</span>
+                        <h3>Oficina: Segredos da Cajuína</h3>
+                        <p>Aprenda o processo tradicional de clarificação e caramelização do suco de caju.</p>
+                    </div>
+                    <div class="item-agenda">
+                        <span class="horario">Domingo • 20h00</span>
+                        <h3>Encerramento com Forró Pé de Serra</h3>
+                        <p>Show cultural celebrando os sanfoneiros e artistas da terra.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+<!-- SEÇÃO FORMULÁRIO DE INSCRIÇÃO -->
+        <section id="inscricao" class="secao fundo-escuro">
+            <div class="container inscricao-flex">
+                <div class="inscricao-info">
+                    <h2>Garanta seu Passaporte Gratuito</h2>
+                    <p>Faça seu pré-cadastro para evitar filas na entrada e concorrer a kits de produtos artesanais piauienses.</p>
+                    <ul class="lista-beneficios">
+                        <li>✔ Entrada gratuita nos 3 dias de evento</li>
+                        <li>✔ Acesso prioritário às oficinas gastronômicas</li>
+                        <li>✔ Cupom de boas-vindas para uma Cajuína 300ml</li>
+                    </ul>
+                </div>
+                <form class="formulario-cadastro" action="#" id="formulario">
+                    <div class="campo-grupo">
+                        <label for="nome">Nome Completo</label>
+                        <input type="text" id="nome" name="nome" placeholder="Ex: Maria da Silva" required>
+                    </div>
+                    <div class="campo-grupo">
+                        <label for="email">E-mail</label>
+                        <input type="email" id="email" name="email" placeholder="seuemail@exemplo.com" required>
+                    </div>
+                    <div class="campo-grupo">
+                        <label for="dia">Dia de Preferência</label>
+                        <select id="dia" name="dia" required>
+                            <option value="">Selecione um dia...</option>
+                            <option value="sexta">Sexta-feira (20/11)</option>
+                            <option value="sabado">Sábado (21/11)</option>
+                            <option value="domingo">Domingo (22/11)</option>
+                            <option value="todos">Todos os dias</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-primario btn-largura-total">Confirmar Inscrição</button>
+                    <p id="confirm"></p>
+                </form>
+            </div>
         </section>
     </main>
-    <aside id="curiosadades">
-        <h2>Você sabia que o Davi é gay?</h2>
-        <p>Desde o começo do ano, o Davi vem apresentando altos níveis de homossexualismo, mas nunca houve nenhuma confirmação. Nesta sexta-feira, 20/11, Davi foi encontrado rebolando para 27 negões.</p>
-    </aside>
-    <footer>
-        <p>Contato: +55 (86) 9 9472-0190</p>
-        <p>Copyright: Garotos de programa 104B</p>
+<!-- RODAPÉ -->
+    <footer class="rodape">
+        <div class="container rodape-flex">
+            <p>&copy; 2026 Festival Sabores do Piauí. Todos os direitos reservados.</p>
+            <p>Local: Complexo Turístico Ponte Estaiada • Teresina - PI</p>
+        </div>
     </footer>
+    <script src="js/script.js"></script>
 </body>
 </html>
