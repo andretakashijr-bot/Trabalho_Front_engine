@@ -1,30 +1,24 @@
 const form = document.getElementById("formulario");
 
-const nome = document.getElementById("campo-nome");
-const email = document.getElementById("campo-email");
-const tel = document.getElementById("campo-tel");
-const data = document.getElementById("campo-data");
-const pesquisa = document.getElementById("campo-satisfacao");
+const nome = document.getElementById("nome");
+const email = document.getElementById("email");
+const dia = document.getElementById("dia");
 
 const confirmacao = document.getElementById("confirm");
 
 const usuarios = [];
 
 class Usuario {
-    constructor (nome, email, tel, nascimento, pesquisa) {
+    constructor (nome, email, dia) {
         this.nome = nome;
         this.email = email;
-        this.tel = tel;
-        this.nascimento = nascimento;
-        this.pesquisa = pesquisa;
+        this.dia = dia;
     }
 
     exibirInformacoes() {
         console.log("Nome: " + this.nome);
         console.log("Email: " + this.email);
-        console.log("Telefone: " + this.tel);
-        if (this.nascimento) {console.log("Nascimento: " + this.nascimento)}
-        if (this.pesquisa) {console.log("Recomendação: " + this.pesquisa)}
+        console.log("Dia de preferência: " + this.dia);
     }
 }
 
@@ -36,25 +30,17 @@ email.addEventListener("focus", () => {
     confirmacao.textContent = "";
 })
 
-tel.addEventListener("focus", () => {
-    confirmacao.textContent = "";
-})
-
-data.addEventListener("focus", () => {
-    confirmacao.textContent = "";
-})
-
-pesquisa.addEventListener("focus", () => {
+dia.addEventListener("focus", () => {
     confirmacao.textContent = "";
 })
 
 form.addEventListener("submit", function(event) {
     event.preventDefault();
 
-    usuarios.push(new Usuario(nome.value, email.value, tel.value, data.value, pesquisa.value));
+    usuarios.push(new Usuario(nome.value, email.value, dia.value));
     usuarios.at(-1).exibirInformacoes();
 
-    confirmacao.textContent = "Formulário enviado com sucesso!"
+    confirmacao.textContent = "Formulário enviado com sucesso!";
     
     form.reset();
 })
