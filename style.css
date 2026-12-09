@@ -1,9 +1,391 @@
-#formulario {
-    display: flex;
-    flex-direction: column;
+/* ==========================================================================
+1. VARIÁVEIS E CONFIGURAÇÕES GLOBAIS (CSS3)
+========================================================================== */
+:root {
+--cor-primaria: #d95d39; /* Laranja-Caju vibrante */
+--cor-primaria-escura: #b54524;
+--cor-secundaria: #f0a202; /* Amarelo-Buriti */
+--cor-verde: #2e5a36; /* Verde-Caatinga */
+--cor-fundo: #faf6f0; /* Creme suave aconchegante */
+--cor-fundo-alt: #f1e9dc; /* Bege claro para contraste de seções */
+--cor-escura: #2b2118; /* Marrom-café escuro para textos e rodapé */
+--cor-texto: #4a3f35;
+--cor-branca: #ffffff;
+--sombra-card: 0 8px 20px rgba(43, 33, 24, 0.08);
+--raio-borda: 10px;
 }
-
-#submit {
-    margin-top: 1.4%;
-    width: 10%;
+/* Reset básico para padronizar espaçamentos entre navegadores */
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+/* Rolagem suave ao clicar nos links do menu (Desafio 1) */
+html {
+scroll-behavior: smooth;
+}
+body {
+font-family: 'Poppins', sans-serif;
+background-color: var(--cor-fundo);
+color: var(--cor-texto);
+line-height: 1.6;
+}
+/* Classes utilitárias de layout e fundo */
+.container {
+width: 90%;
+max-width: 1140px;
+margin: 0 auto;
+}
+.secao { padding: 80px 0; }
+.fundo-alternativo { background-color: var(--cor-fundo-alt); }
+.fundo-escuro { background-color: var(--cor-escura); color: var(--cor-branca); }
+/* ==========================================================================
+2. CABEÇALHO E NAVEGAÇÃO (FLEXBOX + POSITION STICKY)
+========================================================================== */
+.cabecalho {
+background-color: var(--cor-branca);
+box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+position: sticky; /* Mantém o menu fixo no topo ao rolar */
+top: 0;
+z-index: 1000;
+}
+.cabecalho-conteudo {
+display: flex;
+justify-content: space-between; /* Logo à esquerda, menu à direita */
+align-items: center;
+padding: 18px 0;
+}
+.logo {
+font-size: 1.5rem;
+font-weight: 700;
+color: var(--cor-escura);
+text-decoration: none;
+}
+.logo span {
+color: var(--cor-primaria);
+}
+.menu-lista {
+list-style: none;
+display: flex;
+align-items: center;
+gap: 28px; /* Espaçamento uniforme entre os itens do menu */
+}
+.menu-lista a {
+text-decoration: none;
+color: var(--cor-escura);
+font-weight: 500;
+transition: color 0.3s ease;
+}
+.menu-lista a:hover { color: var(--cor-primaria); }
+.btn-menu {
+background-color: var(--cor-primaria);
+color: var(--cor-branca) !important;
+padding: 10px 20px;
+border-radius: var(--raio-borda);
+transition: background-color 0.3s ease;
+}
+.btn-menu:hover { background-color: var(--cor-primaria-escura); }
+/* ==========================================================================
+3. SEÇÃO HERO (DESTAQUE PRINCIPAL)
+========================================================================== */
+.hero {
+background: linear-gradient(
+135deg,
+rgba(43, 33, 24, 0.92),
+rgba(217, 93, 57, 0.85)
+);
+color: var(--cor-branca);
+padding: 110px 0;
+text-align: center;
+}
+.hero-conteudo {
+max-width: 780px;
+}
+.tag-evento {
+display: inline-block;
+background-color: var(--cor-secundaria);
+color: var(--cor-escura);
+font-weight: 600;
+font-size: 0.85rem;
+padding: 6px 16px;
+border-radius: 50px;
+margin-bottom: 20px;
+text-transform: uppercase;
+letter-spacing: 1px;
+}
+.hero h1 {
+font-size: 2.8rem;
+line-height: 1.2;
+margin-bottom: 20px;
+}
+.hero p {
+font-size: 1.1rem;
+margin-bottom: 35px;
+opacity: 0.95;
+}
+/* Grupo de botões da seção Hero e estilos globais de ação */
+.hero-botoes {
+display: flex;
+justify-content: center;
+gap: 16px;
+flex-wrap: wrap;
+}
+.btn-primario,
+.btn-secundario {
+display: inline-block;
+padding: 14px 28px;
+border-radius: var(--raio-borda);
+font-weight: 600;
+text-decoration: none;
+cursor: pointer;
+border: none;
+font-size: 1rem;
+transition: transform 0.2s ease, background-color 0.3s ease;
+}
+.btn-primario {
+background-color: var(--cor-primaria);
+color: var(--cor-branca);
+}
+.btn-primario:hover {
+background-color: var(--cor-primaria-escura);
+transform: translateY(-2px);
+}
+.btn-secundario {
+background-color: transparent;
+color: var(--cor-branca);
+border: 2px solid var(--cor-branca);
+}
+.btn-secundario:hover {
+background-color: var(--cor-branca);
+color: var(--cor-escura);
+}
+/* ==========================================================================
+4. SEÇÃO SOBRE O EVENTO (FLEXBOX ALINHADO)
+========================================================================== */
+.sobre-flex {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 50px;
+flex-wrap: wrap;
+}
+.sobre-texto {
+flex: 1 1 450px;
+}
+.sobre-texto h2 {
+font-size: 2rem;
+color: var(--cor-escura);
+margin-bottom: 16px;
+}
+.sobre-texto p {
+margin-bottom: 15px;
+}
+.sobre-destaques {
+flex: 1 1 300px;
+display: flex;
+gap: 16px;
+justify-content: center;
+}
+.destaque-box {
+background-color: var(--cor-branca);
+padding: 24px 18px;
+border-radius: var(--raio-borda);
+box-shadow: var(--sombra-card);
+text-align: center;
+flex: 1;
+border-bottom: 4px solid var(--cor-secundaria);
+}
+.destaque-box strong {
+display: block;
+font-size: 2rem;
+color: var(--cor-primaria);
+}
+.destaque-box span {
+font-size: 0.85rem;
+font-weight: 600;
+}
+/* ==========================================================================
+5. VITRINE DE PRATOS TÍPICOS (CARDS COM FLEXBOX E BADGES)
+========================================================================== */
+.cabecalho-secao {
+text-align: center;
+margin-bottom: 50px;
+}
+.cabecalho-secao h2 {
+font-size: 2.1rem;
+color: var(--cor-escura);
+margin-bottom: 8px;
+}
+.cards-container {
+display: flex;
+flex-wrap: wrap; /* Permite que os cards quebrem linha em telas menores */
+gap: 24px;
+}
+.card-prato {
+background-color: var(--cor-branca);
+border-radius: var(--raio-borda);
+box-shadow: var(--sombra-card);
+overflow: hidden;
+flex: 1 1 250px; /* Cresce, encolhe e mantém largura base de 250px */
+display: flex;
+flex-direction: column;
+position: relative; /* Referência para posicionar o .badge-destaque */
+transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card-prato:hover {
+transform: translateY(-6px);
+box-shadow: 0 12px 28px rgba(43, 33, 24, 0.15);
+}
+/* Selo posicionado no canto superior direito (Desafio 2) */
+.badge-destaque {
+position: absolute;
+top: 12px;
+right: 12px;
+background-color: var(--cor-secundaria);
+color: var(--cor-escura);
+font-size: 0.75rem;
+font-weight: 700;
+padding: 4px 12px;
+border-radius: 50px;
+z-index: 10;
+}
+.badge-destaque.verde {
+background-color: var(--cor-verde);
+color: var(--cor-branca);
+}
+/* Área visual do prato (substituível por background-image: url(...)) */
+.card-imagem {
+height: 170px;
+background-size: cover;
+background-position: center;
+}
+.img-maria-isabel { background-image: url(../img/maria-isabel.webp); }
+.img-capote { background-image: url(../img/capote.jpg); }
+.img-panelada { background-image: url(../img/panelada.jpg); }
+.img-cajuina { background-image: url(../img/cajuina.jpg); }
+.card-corpo {
+padding: 22px;
+display: flex;
+flex-direction: column;
+flex-grow: 1; /* Ocupa o espaço restante para alinhar os preços */
+justify-content: space-between;
+}
+.card-corpo h3 {
+font-size: 1.2rem;
+color: var(--cor-escura);
+margin-bottom: 10px;
+}
+.card-corpo p {
+font-size: 0.92rem;
+margin-bottom: 18px;
+}
+.preco {
+font-weight: 700;
+color: var(--cor-verde);
+font-size: 0.95rem;
+border-top: 1px solid #eee;
+padding-top: 12px;
+}
+/* ==========================================================================
+6. PROGRAMAÇÃO CULTURAL (DESAFIO 4 - CSS GRID)
+========================================================================== */
+.grid-programacao {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+gap: 24px;
+}
+.item-agenda {
+background-color: var(--cor-branca);
+padding: 28px;
+border-radius: var(--raio-borda);
+box-shadow: var(--sombra-card);
+border-left: 5px solid var(--cor-primaria);
+}
+.horario {
+display: inline-block;
+font-size: 0.85rem;
+font-weight: 700;
+color: var(--cor-primaria);
+margin-bottom: 8px;
+text-transform: uppercase;
+}
+.item-agenda h3 {
+color: var(--cor-escura);
+margin-bottom: 8px;
+}
+/* ==========================================================================
+7. FORMULÁRIO DE INSCRIÇÃO (FLEXBOX)
+========================================================================== */
+.inscricao-flex {
+display: flex;
+justify-content: space-between;
+align-items: center;
+gap: 50px;
+flex-wrap: wrap;
+}
+.inscricao-info { flex: 1 1 400px; }
+.inscricao-info h2 {
+font-size: 2rem;
+margin-bottom: 16px;
+color: var(--cor-secundaria);
+}
+.lista-beneficios { list-style: none; margin-top: 20px; }
+.lista-beneficios li { margin-bottom: 10px; font-size: 1rem; }
+.formulario-cadastro {
+flex: 1 1 380px;
+background-color: var(--cor-branca);
+color: var(--cor-escura);
+padding: 32px;
+border-radius: var(--raio-borda);
+}
+.campo-grupo { margin-bottom: 18px; }
+.campo-grupo label {
+display: block;
+font-weight: 600;
+margin-bottom: 6px;
+font-size: 0.9rem;
+}
+.campo-grupo input,
+.campo-grupo select {
+width: 100%;
+padding: 12px;
+border: 1px solid #ccc;
+border-radius: 6px;
+font-family: inherit;
+font-size: 0.95rem;
+}
+/* ==========================================================================
+8. RODAPÉ E RESPONSIVIDADE (DESAFIO 3 - MEDIA QUERIES)
+========================================================================== */
+.rodape {
+background-color: #1e1711;
+color: #ccc;
+padding: 25px 0;
+font-size: 0.9rem;
+}
+.rodape-flex {
+display: flex;
+justify-content: space-between;
+align-items: center;
+flex-wrap: wrap;
+gap: 12px;
+}
+/* Ajustes para telas de tablets e celulares */
+@media (max-width: 768px) {
+.cabecalho-conteudo {
+flex-direction: column;
+gap: 14px;
+}
+.menu-lista {
+flex-wrap: wrap;
+justify-content: center;
+gap: 14px;
+}
+.hero h1 {
+font-size: 2rem;
+}
+.rodape-flex {
+flex-direction: column;
+text-align: center;
+}
 }
